@@ -180,7 +180,7 @@ app/public/_headers         the CSP and friends
 | `tesseract.js` (+ core, English and 20 more models) | Apache-2.0 | Make searchable, in the op worker, self-hosted under `/tesseract/` |
 | `pkijs`, `asn1js`, `bytestreamjs` | BSD-3-Clause | Digital signature: PKCS#12 and CMS, in the op worker only |
 | `@noble/hashes`, `pvutils`, `pvtsutils` / `tslib` | MIT / 0BSD | Hashes and helpers under pkijs |
-| Lucide (`lucide-static`) | ISC | The five family icons, copied into `ui/tool-icons.ts` by `scripts/gen-icons.mjs` (the tool icons are our own, `ui/scenes/`) |
+| Lucide (`lucide-static`) | ISC | The five family icons, copied into `ui/tool-icons.ts` by `scripts/gen-icons.mjs` (the tool icons are our own, `ui/pass/`) |
 | Space Grotesk | OFL | The site's one face, self-hosted |
 
 ## Design direction
@@ -260,28 +260,35 @@ maskable icon, the home share picture). Below about 40 pixels the ruled
 lines only blur, so small sizes drop them and draw the F bolder. The name
 sits beside it, large.
 
-Every icon is a line drawing in the family's own colour (`--icon-ink`, the
-middle of its gradient) on a faint tile of that colour with a thin rim.
-**A tool's icon is a four-second story of what the tool does**, drawn by us
-in `ui/scenes/` (one `.ts` and one `.css` per family, a small kit of sheets,
-boxes and lines in `kit.ts`, the shared timing in `base.css`, and
-`index.ts`, which wraps each one as `TOOL_ART`): two files slide together
-and become one for Merge; arrows squeeze a big sheet into a small one for
-Compress; an open lock lands and its shackle snaps shut for Add a password;
-a pen writes the signature for Sign; a line sweeps a picture of words and
-leaves real lines behind it for Make searchable. The still
-drawing is the story's last frame, the result, so a still icon (no
-JavaScript yet, reduced motion, a chip or a crumb) says the same thing; parts
-seen only during the story carry `opacity="0"`. A story plays only while its
-icon is on screen (`ui/motion.ts` marks it `.is-live`) and only in a card,
-the family jumps or a tool page's drop zone, never in a chip or a crumb;
-cards in a grid start offset from each other; nothing moves for anyone who
-asked for less motion. The stories' CSS is loaded by `motion.ts` after first
-paint (`import('./scenes/all.css')`), so it costs a tool page's first paint
-nothing and is never fetched under reduced motion. The five family icons
-are Lucide's, from `scripts/gen-icons.mjs` (`act-g-<family>`, parts with
-`pathLength="1"`), with their small motions in `ui/motion.css`. A page's
-date ignores every `<svg>`, so redrawing an icon never moves it.
+The family icons are line drawings in the family's own colour (`--icon-ink`,
+the middle of its gradient) on a faint tile of that colour with a thin rim.
+**A tool's icon shows the file going in and what comes out**, drawn by us in
+`ui/pass/` (a kit of foolscap sheets, words, photos, padlocks and labels in
+`kit.ts`, one file of pictures per family, and `index.ts`, whose
+`passSvg(id, cls)` writes the icon). It is a 2:1 picture on a panel washed in
+the family's colour (`--pass-panel`, `--pass-panel-hi`, `--pass-rim`): the
+file as it comes in on the left, the result on the right, and between them
+the family's light, a line bent into an arrow that says "becomes". Compress
+is a fat stack marked 8.4 MB, then one page marked 1.2 MB; Add a password an
+open page, then a locked one. The idea is the owner's Still app's (every
+tool shows its own before and after); the drawing is Foolscap's own. The
+sheets are cream with the red margin line from the mark; the pictures keep
+the document's own colours in both themes, and only what is drawn in the
+family's colour (`pass-acc`, `pass-accs`) or on the panel (`pass-ink`,
+`pass-dash`) follows the theme. Each side is a nested `<svg>` that clips to
+its own half, so no icon needs an id. While a card's or a drop zone's icon is
+on screen, `ui/motion.ts` marks it `.is-live` and puts a copy of each picture
+one slot to the left (`pass/slots.ts`); every five seconds everything moves
+one slot right, so the page crosses the light and comes out as the result,
+like paper through a scanner, and the loop steps back to a frame that looks
+the same. Cards in a grid start offset from each other (`--d`); chips,
+crumbs, search results and recent tools show the still picture; nothing
+moves for anyone who asked for less motion. The home card is the picture on
+top with the name and summary under it, two to a row on a phone. The five
+family icons are Lucide's, from `scripts/gen-icons.mjs` (`act-g-<family>`,
+parts with `pathLength="1"`), with their small motions in `ui/motion.css`.
+A page's date ignores every `<svg>`, nested ones included, so redrawing an
+icon never moves it.
 Facts (Free forever, No sign-up…) are plain text with a tick, never pills
 that look tappable; the nav marks the current page by colour, and a
 background appears only under the pointer or the keyboard.
@@ -699,3 +706,14 @@ costs ("a redacted page becomes a picture"). Every button is a verb.
   24 and 48 pixels. The families keep their Lucide icons. The stories' CSS
   (under 5 KB gzipped) loads after first paint, which keeps a tool page's
   first scripts under the 60 KB budget.
+- **2026-12-11** Tool icons show the before and after, at the owner's word,
+  after he approved a prototype ("build it into the site"). The idea is from
+  his Still app (each tool shows its own before and after, live, rippling
+  across the cards); a first prototype that copied Still's tile, a photo
+  with a sliding seam, was rightly rejected, so the drawing is Foolscap's
+  own: two foolscap pages either side of the family's light, and the page
+  moves through it. The 46 four-second stories in `ui/scenes/` are gone, and
+  with them 66 KB of CSS loaded after first paint; the pass is one keyframe in
+  components.css, and its drawings (about 9 KB gzipped for all 92) are
+  written into the HTML. Tool cards now carry the picture on top, and chips
+  in guides and recent tools carry their own family's colours.

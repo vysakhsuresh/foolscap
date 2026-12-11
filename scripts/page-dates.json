@@ -360,232 +360,232 @@
     "modified": "2026-10-18"
   },
   "/tools/add-image/": {
-    "hash": "822abcec802f701d",
+    "hash": "2dafca13d7e43309",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/add-password/": {
-    "hash": "1334162d6269a778",
+    "hash": "2b2ac855ec2c7012",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/add-text/": {
-    "hash": "055fbc1d17a22835",
+    "hash": "d786f00ebc2d1638",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/attachments/": {
-    "hash": "c1e7f8f98c1b9227",
+    "hash": "c9a6b8506b41591f",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/background/": {
-    "hash": "d44274bcfa71a9da",
+    "hash": "87eec13ca1a871ce",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/bookmarks/": {
-    "hash": "9824e5449bb4c3b6",
+    "hash": "16b61ce481fbf9e8",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/compare/": {
-    "hash": "805c122bf7a27f9c",
+    "hash": "f4120020b4847789",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/compress-image/": {
-    "hash": "c901c79c2f1e60eb",
+    "hash": "4d2a9523840ab705",
     "published": "2026-10-18",
     "modified": "2026-10-18"
   },
   "/tools/compress/": {
-    "hash": "ee36f674cdf38090",
+    "hash": "00eb143506ec9904",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/create-form/": {
-    "hash": "fe2750ba264fa4c0",
+    "hash": "fc815030f26517d0",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/crop/": {
-    "hash": "45aa220d28204018",
+    "hash": "63537ff8a49d9b20",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/digital-sign/": {
-    "hash": "71dfe93f46ff05e7",
+    "hash": "69d6540294cefa0f",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/document-details/": {
-    "hash": "b27a3365414fa64d",
+    "hash": "230b6c2a4d6406ee",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/edit-images/": {
-    "hash": "53c1a2d37cadf85a",
+    "hash": "d6af1a7a9aeea5fe",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/edit-text/": {
-    "hash": "9778af984fbaff6f",
+    "hash": "c2d44d58cc1e4dbd",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/extract-images/": {
-    "hash": "50b35bf1ed72d649",
+    "hash": "e089b0c6adef5c62",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/extract-pages/": {
-    "hash": "7d0f4dacc7568266",
+    "hash": "5a21f85179333b6e",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/extract-text/": {
-    "hash": "d32631ca7ea96b90",
+    "hash": "2a980538f6ae2648",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/fill-form/": {
-    "hash": "7d44b3b4e078aeeb",
+    "hash": "812823a8e2c65899",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/header-footer/": {
-    "hash": "f5f785190df0c7be",
+    "hash": "d6844937e6070299",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/images-to-pdf/": {
-    "hash": "5f2efd8ed28d0bb6",
+    "hash": "5d30b0c991079277",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/insert-pages/": {
-    "hash": "d666dc92f7a0eeab",
+    "hash": "6a8f5e88a103b6c5",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/mark-up/": {
-    "hash": "b879b898f27bbffd",
+    "hash": "6bcc461fa8da5871",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/merge/": {
-    "hash": "1dbf274491960a73",
+    "hash": "cca2763148598e86",
     "published": "2026-10-10",
     "modified": "2026-10-18"
   },
   "/tools/n-up/": {
-    "hash": "c12cae12d431d6c0",
+    "hash": "3ac0438d8f909ef2",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/ocr/": {
-    "hash": "b3f79b654429cbb6",
+    "hash": "775d669d0ed6a764",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/office-to-pdf/": {
-    "hash": "a07a8c3badc4e473",
+    "hash": "1f0037ca162e458b",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/organise/": {
-    "hash": "be31ac8af1ed0f67",
+    "hash": "d915a823f80a4dba",
     "published": "2026-10-10",
     "modified": "2026-10-18"
   },
   "/tools/page-labels/": {
-    "hash": "c5dd8f50a677ec6c",
+    "hash": "bfa92b6d820637c5",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/page-numbers/": {
-    "hash": "4bac320c5419b832",
+    "hash": "56b64b7b26220a13",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/pdf-a/": {
-    "hash": "2ab984979f3efd49",
+    "hash": "4205c5790c350788",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/pdf-to-epub/": {
-    "hash": "abcc28c0b14ac690",
+    "hash": "14f1e07d31de3484",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/pdf-to-excel/": {
-    "hash": "a3597bad5d71c827",
+    "hash": "a30ec881ea668554",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/pdf-to-images/": {
-    "hash": "c4312954db0edf9d",
+    "hash": "4bf0d52573d1a29b",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/pdf-to-powerpoint/": {
-    "hash": "b039907fe5bf6be0",
+    "hash": "0b5b753d0afdf124",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/pdf-to-word/": {
-    "hash": "15186f18f65c80e2",
+    "hash": "0d01b0c6a090478a",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/read/": {
-    "hash": "9774fe916dce0db8",
+    "hash": "6098517f59d90095",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/remove-areas/": {
-    "hash": "0511a89c40ba0f19",
+    "hash": "f9a1349ed78db1fd",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/remove-password/": {
-    "hash": "ecb34549ecc08caa",
+    "hash": "412e7f0d4d21362f",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/rent-receipts/": {
-    "hash": "8a7d75206e74d3a9",
+    "hash": "2062a1475b6bbe8c",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/scan/": {
-    "hash": "62c1bd748032e803",
+    "hash": "229844ea42906693",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/sign/": {
-    "hash": "878b9444e345f55d",
+    "hash": "c902e7e544231d5b",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/split-by-size/": {
-    "hash": "dd954256c73915ee",
+    "hash": "a5df489b7bb4a103",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/split/": {
-    "hash": "1b5274dae93bafac",
+    "hash": "f9eef8638b20181a",
     "published": "2026-10-10",
     "modified": "2026-10-18"
   },
   "/tools/summarise/": {
-    "hash": "47a71e2ff44d4dc2",
+    "hash": "df31962dfad21319",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   },
   "/tools/watermark/": {
-    "hash": "722312cdc384dae4",
+    "hash": "dcac609b7868122a",
     "published": "2026-10-12",
     "modified": "2026-10-18"
   }

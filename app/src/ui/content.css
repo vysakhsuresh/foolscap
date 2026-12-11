@@ -494,6 +494,12 @@
   color: var(--icon-ink);
 }
 
+.search-pill__result svg.pass {
+  width: 48px;
+  height: 24px;
+  border-radius: 6px;
+}
+
 .search-pill__result:hover,
 .search-pill__result:focus-visible {
   background: var(--glass-hover);

@@ -408,9 +408,8 @@ main {
 }
 
 .tool-card--soon .tool-card__icon {
-  background: transparent;
-  color: var(--muted);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  filter: grayscale(1);
+  opacity: 0.6;
 }
 
 .tool-card--soon .tool-card__title,
@@ -567,17 +566,18 @@ main {
 .tool-card {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  /* The picture on top, the name and what it does under it. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'icon title'
-    'icon summary';
+    'icon'
+    'title'
+    'summary';
   /* The title row only as tall as the title, so the summary sits right under it. */
-  grid-template-rows: auto 1fr;
-  column-gap: var(--space-4);
+  grid-template-rows: auto auto 1fr;
   row-gap: 4px;
   align-items: start;
   align-content: start;
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-4);
   border-radius: var(--radius-l);
   background: var(--glass);
   border: 1px solid var(--line);
@@ -623,43 +623,125 @@ a.tool-card:hover::after {
   opacity: 1;
 }
 
-/*
- * The icons, as on Layerbit: Lucide's line drawings in the family's own
- * colour, on a faint tile of that colour with a thin rim. On hover the tile
- * fills a little, glows, and turns.
- */
+/* A card's picture spans its width; on hover it lights up in the family's colour. */
 .tool-card__icon {
   grid-area: icon;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--icon-ink) 11%, transparent);
-  border: 1px solid color-mix(in srgb, var(--icon-ink) 26%, transparent);
-  color: var(--icon-ink);
-  transition:
-    transform 0.4s var(--spring),
-    background 0.4s var(--ease),
-    border-color 0.4s var(--ease),
-    box-shadow 0.4s var(--ease);
+  display: block;
+  margin-bottom: var(--space-2);
+  border-radius: 12px;
+  transition: box-shadow 0.4s var(--ease);
 }
 
 a.tool-card:hover .tool-card__icon,
-a.tool-card:focus-visible .tool-card__icon {
-  transform: scale(1.1) rotate(5deg);
-  background: color-mix(in srgb, var(--icon-ink) 20%, transparent);
-  border-color: color-mix(in srgb, var(--icon-ink) 55%, transparent);
+a.tool-card:focus-visible .tool-card__icon,
+button.tool-card:hover .tool-card__icon {
   box-shadow: 0 0 22px color-mix(in srgb, var(--icon-ink) 35%, transparent);
 }
 
-.tool-card__icon svg {
-  width: 36px;
-  height: 36px;
+.tool-card__icon .pass {
+  width: 100%;
+  height: auto;
 }
 
-.tool-card__icon svg g {
-  stroke-width: 1.6;
+.tool-card__title,
+.tool-card__summary {
+  padding-inline: var(--space-1);
+}
+
+/*
+ * A tool's icon (ui/pass/): the file as it comes in on the left, the result
+ * on the right, the family's light between, on a panel washed in the
+ * family's colour. The pictures are the document's own colours, the same in
+ * both themes; what is drawn in the family's colour or on the panel itself
+ * takes the theme's.
+ */
+.pass {
+  display: block;
+  aspect-ratio: 2 / 1;
+  border-radius: 12px;
+  background: radial-gradient(120% 140% at 50% 0%, var(--pass-panel-hi), var(--pass-panel));
+  box-shadow: inset 0 0 0 1px var(--pass-rim);
+}
+
+.pass .pass-ink {
+  fill: var(--soft);
+}
+
+.pass .pass-acc {
+  fill: var(--icon-ink);
+}
+
+.pass .pass-accs {
+  stroke: var(--icon-ink);
+}
+
+.pass .pass-dash {
+  stroke: var(--soft);
+  opacity: 0.55;
+}
+
+.pass__light,
+.pass__glow {
+  fill: none;
+  stroke: var(--icon-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pass__light {
+  stroke-width: 2.6;
+}
+
+.pass__glow {
+  stroke-width: 9;
+  opacity: 0.16;
+}
+
+/*
+ * The pass, while the icon is on screen (ui/motion.ts marks it .is-live and
+ * puts a copy of each picture one slot to the left): a short rest, then
+ * everything moves one slot right, so the page crosses the light and comes
+ * out as the result, and the next file comes in. The step back is to a frame
+ * that looks the same, so the loop has no seam. The light brightens as the
+ * page crosses it. Cards in a row start one after another (motion.css, --d).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .pass.is-live :is(.pass__in, .pass__out) {
+    animation: pass-step 5s linear var(--d, 0s) infinite both;
+  }
+
+  .pass.is-live .pass__glow {
+    animation: pass-glow 5s linear var(--d, 0s) infinite both;
+  }
+
+  @keyframes pass-step {
+    0%,
+    12% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.3, 1);
+    }
+    40% {
+      transform: translateX(64px);
+    }
+    40.01%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes pass-glow {
+    0%,
+    14% {
+      opacity: 0.16;
+    }
+    26% {
+      opacity: 0.7;
+    }
+    42%,
+    100% {
+      opacity: 0.16;
+    }
+  }
 }
 
 .tool-card__title {
@@ -881,17 +963,10 @@ a.tool-card:hover .tool-card__go {
 }
 
 .related__icon {
-  width: 28px;
+  flex: none;
+  width: 56px;
   height: 28px;
-  padding: 5px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--icon-ink) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--icon-ink) 24%, transparent);
-  color: var(--icon-ink);
-}
-
-.related__icon g {
-  stroke-width: 2;
+  border-radius: 8px;
 }
 
 .related__item--all {
@@ -1115,9 +1190,27 @@ select.input option {
   stroke-width: 1.5;
 }
 
+/* A tool page's own icon: the same picture, large, showing what your file will become. */
+.drop-zone__icon.pass {
+  width: min(100%, 320px);
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: radial-gradient(120% 140% at 50% 0%, var(--pass-panel-hi), var(--pass-panel));
+}
+
 .drop-zone:hover .drop-zone__icon,
 .drop-zone.is-over .drop-zone__icon {
   transform: translateY(-3px) rotate(-4deg);
+}
+
+.drop-zone:hover .drop-zone__icon.pass,
+.drop-zone.is-over .drop-zone__icon.pass {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px var(--pass-rim),
+    0 0 26px color-mix(in srgb, var(--icon-ink) 35%, transparent);
 }
 
 .drop-zone__title {
@@ -1147,6 +1240,13 @@ select.input option {
   height: 44px;
   padding: 9px;
   border-radius: 14px;
+}
+
+.tool:has(.file-item) .drop-zone__icon.pass {
+  width: 88px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
 }
 
 .tool:has(.file-item) .drop-zone__title {

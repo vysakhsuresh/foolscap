@@ -20,7 +20,7 @@ import { GROUPS, KEYWORDS, SEARCH_NAMES, TOOLS, type GroupId, type ToolMeta } fr
 import { ADSENSE, DESCRIPTION, HELP, MADE_BY, SHARE_URL, SITE_NAME, SITE_ORIGIN } from '../app/src/site/config.ts';
 import { GUIDES, type Guide } from '../app/src/site/guides.ts';
 import { TOOL_COPY } from '../app/src/site/tool-copy.ts';
-import { TOOL_ART } from '../app/src/ui/scenes/index.ts';
+import { passSvg } from '../app/src/ui/pass/index.ts';
 import { GROUP_ICONS } from '../app/src/ui/tool-icons.ts';
 import { siteMarkSvg } from './brand-mark.ts';
 
@@ -289,7 +289,7 @@ function toolPage(tool: ToolMeta): string {
   const zone = dropZone(tool);
   const siblings = live.filter((t) => t.group === tool.group && t.id !== tool.id);
   const related = siblings
-    .map((t) => `<a class="related__item" href="/tools/${t.id}/">${svg(TOOL_ART[t.id], 'related__icon')}<span>${esc(t.title)}</span></a>`)
+    .map((t) => `<a class="related__item" href="/tools/${t.id}/" data-group="${t.group}">${passSvg(t.id, 'related__icon')}<span>${esc(t.title)}</span></a>`)
     .join('\n        ');
   const path = `/tools/${tool.id}/`;
   // Search results cut a title at about 60 characters: the longest form that fits.
@@ -350,7 +350,7 @@ function toolPage(tool: ToolMeta): string {
       tool.input === 'none'
         ? ''
         : `<label class="drop-zone" data-testid="drop-zone" for="file-input">
-      ${svg(TOOL_ART[tool.id], 'drop-zone__icon')}
+      ${passSvg(tool.id, 'drop-zone__icon')}
       <span class="drop-zone__title">${zone.title}</span>
       <span class="drop-zone__hint" id="drop-hint">${zone.hint}</span>
       <input class="visually-hidden" id="file-input" data-testid="file-input" type="file"${zone.accept ? ` accept="${zone.accept}"` : ''}${zone.multiple ? ' multiple' : ''} aria-describedby="drop-hint">
@@ -393,7 +393,7 @@ const jumpRow = (label: string, chips: string) => `<div class="family-jumps__wra
 
 function card(tool: ToolMeta): string {
   const keywords = esc(`${tool.title} ${tool.summary} ${KEYWORDS[tool.id] ?? ''}`.toLowerCase());
-  const icon = `<span class="tool-card__icon">${svg(TOOL_ART[tool.id])}</span>`;
+  const icon = `<span class="tool-card__icon">${passSvg(tool.id)}</span>`;
   if (tool.status === 'live') {
     return `<a class="tool-card" href="/tools/${tool.id}/" data-testid="tool-card-${tool.id}" data-keywords="${keywords}">${icon}<span class="tool-card__title">${esc(tool.title)}</span><span class="tool-card__summary">${esc(tool.summary)}</span></a>`;
   }
@@ -473,7 +473,8 @@ function articlePage(o: ArticleOptions): string {
 `;
 }
 
-const toolTile = (t: ToolMeta) => `<a class="related__item" href="/tools/${t.id}/">${svg(TOOL_ART[t.id], 'related__icon')}<span>${esc(t.title)}</span></a>`;
+// Each chip in its own family's colours: a guide can point to tools from several families.
+const toolTile = (t: ToolMeta) => `<a class="related__item" href="/tools/${t.id}/" data-group="${t.group}">${passSvg(t.id, 'related__icon')}<span>${esc(t.title)}</span></a>`;
 const guideCard = (g: Guide) =>
   `<a class="guide-card" href="/guides/${g.slug}/" data-group="${toolById(g.tool).group}"><span class="guide-card__title">${esc(g.h1)}</span><span class="guide-card__summary">${esc(g.description)}</span></a>`;
 const toolById = (id: ToolMeta['id']): ToolMeta => {
@@ -859,6 +860,27 @@ if (writeIfChanged(resolve(APP, 'contact', 'index.html'), contactPage())) change
 // home page and a 200, which search engines count against a site.
 if (writeIfChanged(resolve(APP, '404.html'), notFoundPage())) changed++;
 
+/** Every drawing as an empty <svg/>, a drawing inside a drawing included (a tool's icon holds one per side). */
+function withoutDrawings(html: string): string {
+  const tag = /<svg\b|<\/svg>/g;
+  let out = '';
+  let at = 0;
+  for (let start = html.indexOf('<svg', at); start >= 0; start = html.indexOf('<svg', at)) {
+    out += `${html.slice(at, start)}<svg/>`;
+    tag.lastIndex = start;
+    let depth = 0;
+    at = html.length;
+    for (let m = tag.exec(html); m; m = tag.exec(html)) {
+      depth += m[0] === '</svg>' ? -1 : 1;
+      if (depth === 0) {
+        at = m.index + m[0].length;
+        break;
+      }
+    }
+  }
+  return out + html.slice(at);
+}
+
 // ---- For search engines ----
 // A sitemap and robots.txt's pointer to it need absolute URLs, so they wait
 // for SITE_ORIGIN (site/config.ts). Without one robots.txt only allows all.
@@ -877,7 +899,7 @@ if (writeIfChanged(resolve(APP, '404.html'), notFoundPage())) changed++;
       if (p.startsWith('/guides/') && p !== '/guides/') continue;
       const html = existsSync(fileOf(p)) ? readFileSync(fileOf(p), 'utf8') : '';
       // Drawings (the tools' icons and their motion) are decoration, not what the page says.
-      datesOf(p, ((/<main[\s\S]*<\/main>/.exec(html) ?? [html])[0]).replace(/<svg[\s\S]*?<\/svg>/g, '<svg/>'));
+      datesOf(p, withoutDrawings((/<main[\s\S]*<\/main>/.exec(html) ?? [html])[0]));
     }
     const urls = paths.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc><lastmod>${pageDates[p]?.modified ?? TODAY}</lastmod></url>`).join('\n');
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

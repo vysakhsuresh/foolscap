@@ -4,7 +4,7 @@
  * currentColor so each family's colour draws its own. The page generator
  * (scripts/gen-pages.ts) writes them into the static HTML. Each carries a
  * class naming it (act-g-pages…) for ui/motion.css. The tools' own icons are
- * drawn stories: ui/scenes/.
+ * before-and-after pictures: ui/pass/.
  */
 import type { GroupId } from '../ops/tools';
 

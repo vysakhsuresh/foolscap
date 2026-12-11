@@ -291,25 +291,18 @@ button.tool-card {
       'icon'
       'title';
     grid-template-rows: auto auto;
-    row-gap: var(--space-2);
-    padding: var(--space-3);
-    min-height: 96px;
+    row-gap: var(--space-1);
+    padding: 7px 7px var(--space-3);
+    border-radius: 18px;
   }
 
   .family .tool-card__title {
-    font-size: var(--text-m);
+    font-size: var(--text-s);
     line-height: 1.25;
   }
 
   .family .tool-card__icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
-  }
-
-  .family .tool-card__icon svg {
-    width: 32px;
-    height: 32px;
+    margin-bottom: var(--space-1);
   }
 
   .family .tool-card__summary {

@@ -1,6 +1,6 @@
 /*
- * The five family icons move a little (the tools' own icons tell their whole
- * story: scenes/*.css). Each family icon is a Lucide drawing whose <g> names
+ * The five family icons move a little (the tools' own icons pass a page
+ * through their light: ui/pass/, the motion in components.css). Each family icon is a Lucide drawing whose <g> names
  * it (act-g-pages…, written by scripts/gen-icons.mjs); its parts are moved by
  * their order in the drawing. Every motion starts and ends on the drawing as
  * it stands, an icon moves only while it is on screen (ui/motion.ts adds

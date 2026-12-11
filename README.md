@@ -70,7 +70,8 @@ fetched until they are tapped.
 
 Tool pages are generated from `app/src/ops/tools.ts` by
 `scripts/gen-pages.ts`; adding a tool is an entry there, an `Op`, its
-settings in `ui/tool-options.ts`, and an icon in `ui/tool-icons.ts`.
+settings in `ui/tool-options.ts`, and its icon in `ui/pass/`: a picture of
+the file going in and one of what comes out, in its family's file.
 
 ## How we know nothing leaves
 

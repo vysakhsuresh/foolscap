@@ -35,8 +35,12 @@ function showRecent(): void {
     chip.className = 'related__item';
     chip.href = card.href;
     chip.dataset['testid'] = `recent-${id}`;
+    const family = card.closest<HTMLElement>('.family')?.dataset['group'];
+    if (family) chip.dataset['group'] = family;
     const glyph = card.querySelector('.tool-card__icon svg')?.cloneNode(true);
     if (glyph instanceof SVGElement) {
+      // A chip shows the still picture: it is not watched, so it must not carry a card's motion.
+      glyph.classList.remove('is-live');
       glyph.classList.add('related__icon');
       chip.append(glyph);
     }
@@ -199,7 +203,10 @@ if (finder && pill && pillOpen && pillInput && pillClose && pillResults && 'Inte
       link.className = 'search-pill__result';
       link.href = card.href;
       const icon = card.querySelector('.tool-card__icon svg')?.cloneNode(true);
-      if (icon) link.append(icon);
+      if (icon instanceof SVGElement) {
+        icon.classList.remove('is-live');
+        link.append(icon);
+      }
       const name = document.createElement('span');
       name.textContent = card.querySelector('.tool-card__title')?.textContent ?? '';
       link.append(name);
