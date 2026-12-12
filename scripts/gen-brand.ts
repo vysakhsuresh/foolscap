@@ -1,10 +1,10 @@
 /**
- * Every brand file, drawn from the one mark in scripts/brand-mark.ts. The
- * favicons and install icons match the site's header: the ruled lines and the
- * red F with no sheet, on nothing at all in a browser tab and on the site's
- * dark ground on a phone. The share pictures keep the mark on its navy tile
- * (brand/mark.svg, which gen-og.ts reads), as does the home page's own. Committed like the pages; run after
- * changing the mark:
+ * Every brand file, drawn from the one mark in scripts/brand-mark.ts, the
+ * Folded F. The favicon and install icons match the site's header: the F
+ * with no tile, on nothing at all in a browser tab and on the site's dark
+ * ground on a phone. The share pictures keep the mark on its navy tile
+ * (brand/mark.svg, which gen-og.ts reads), as does the home page's own.
+ * Committed like the pages; run after changing the mark:
  *
  *   npm run brand
  *
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { TOOLS } from '../app/src/ops/tools.ts';
 import { SITE_NAME, SITE_ORIGIN } from '../app/src/site/config.ts';
-import { markSvg, RULE_ON_DARK, siteMarkSvg, TAB_RULE_ON_DARK } from './brand-mark.ts';
+import { markSvg, siteMarkSvg } from './brand-mark.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = resolve(ROOT, 'app', 'public');
@@ -26,10 +26,10 @@ const BRAND_DIR = resolve(PUBLIC, 'brand');
 const GROUND = '#0a0c10';
 const XMLNS = 'xmlns="http://www.w3.org/2000/svg"';
 
-// The vector files: the tiled mark for share pictures; for browser tabs the lines and the F alone,
-// their ink following the browser's own light or dark.
-writeFileSync(resolve(BRAND_DIR, 'mark.svg'), `${markSvg({ id: 'm' })}\n`);
-writeFileSync(resolve(PUBLIC, 'favicon.svg'), `${siteMarkSvg({ detail: 'tiny', adaptive: true, attrs: XMLNS })}\n`);
+// The vector files: the tiled mark for share pictures; for browser tabs the F alone, filling the
+// square, its front cream in a dark browser and navy in a light one.
+writeFileSync(resolve(BRAND_DIR, 'mark.svg'), `${markSvg()}\n`);
+writeFileSync(resolve(PUBLIC, 'favicon.svg'), `${siteMarkSvg({ detail: 'tiny', crop: 'square', adaptive: true, attrs: XMLNS })}\n`);
 rmSync(resolve(BRAND_DIR, 'mark-line.svg'), { force: true });
 
 const browser = await chromium.launch();
@@ -45,9 +45,11 @@ writeFileSync(resolve(BRAND_DIR, 'icon-512.png'), await png(tile, 512));
 writeFileSync(resolve(BRAND_DIR, 'icon-192.png'), await png(tile, 192));
 // A platform that rounds the icon itself gets it full bleed; a maskable one keeps the drawing inside the safe circle.
 writeFileSync(resolve(BRAND_DIR, 'apple-touch-icon.png'), await png(siteMarkSvg({ ground: { colour: GROUND, round: false }, scale: 0.86, attrs: XMLNS }), 180));
-writeFileSync(resolve(BRAND_DIR, 'icon-maskable-512.png'), await png(siteMarkSvg({ ground: { colour: GROUND, round: false }, scale: 0.72, attrs: XMLNS }), 512));
-// The PNG favicons cannot follow the browser's light or dark, so their lines take the ink that reads on both.
-const favicon = (s: number) => siteMarkSvg({ detail: s >= 48 ? 'small' : 'tiny', attrs: XMLNS }).replaceAll(RULE_ON_DARK, TAB_RULE_ON_DARK);
+// Every corner of the F stays inside the maskable icon's safe circle (radius 40) at 0.8.
+writeFileSync(resolve(BRAND_DIR, 'icon-maskable-512.png'), await png(siteMarkSvg({ ground: { colour: GROUND, round: false }, scale: 0.8, attrs: XMLNS }), 512));
+// The PNG favicons cannot follow the browser's light or dark, and a cream front vanishes into a
+// light tab, so they bring the site's dark ground with them, as the install icons do.
+const favicon = (s: number) => siteMarkSvg({ detail: s >= 48 ? 'small' : 'tiny', ground: { colour: GROUND, round: true }, attrs: XMLNS });
 const favicons = await Promise.all([16, 32, 48].map(async (s) => ({ s, bytes: await png(favicon(s), s) })));
 writeFileSync(resolve(BRAND_DIR, 'favicon-48.png'), favicons[2]!.bytes);
 
@@ -89,7 +91,7 @@ h1 b { background: linear-gradient(90deg, #22d3ee, #4facfe 50%, #a78bfa); -webki
 .foot span { margin-right: 30px; }
 .host { color: #f1f5f9; font-weight: 600; }
 </style></head><body><div class="wrap">
-<div class="brand">${markSvg({ id: 'og' })}<span>${SITE_NAME}</span></div>
+<div class="brand">${markSvg()}<span>${SITE_NAME}</span></div>
 <h1>PDF tools that <b>can’t upload</b> your files.</h1>
 <div class="foot"><div><span>Free</span><span>No sign-up</span><span>No watermark</span><span>${live} tools</span></div><div class="host">${host}</div></div>
 </div></body></html>`);

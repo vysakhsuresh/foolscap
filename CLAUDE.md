@@ -243,22 +243,22 @@ of this on every page.
 
 Touch targets at least 44px. Text contrast at least 4.5:1 — muted text is
 `#94a3b8` (7:1 on the ground); dark text on every gradient stop is 7:1 or
-more. Nothing smaller than 24px is drawn in a gradient. The mark is a sheet
-of foolscap: cream paper, blue ruled lines, and the red margin lines every
-Indian exam sheet carries, which down the side and across the top already
-make an F; one more stroke finishes it. Flat, on Sheaf's navy tile in
-Sheaf's magenta, because Foolscap is Sheaf on the web. One drawing,
-`scripts/brand-mark.ts`, makes all of it. In the header and the way-home
-button the mark has no tile and no paper colour (`siteMarkSvg`): the page's
-own ground is the sheet, dark in the dark theme and light in the light one,
-so the mark reads as part of the page, as Layerbit's does: no edge, only the
-ruled lines and the red F (the light theme deepens the lines in
-components.css). The tiled version is for every share
-picture, and every icon file
+more. Nothing smaller than 24px is drawn in a gradient. The mark is the Folded
+F: one strip of foolscap folded twice into an F, cream on the front and
+Sheaf's magenta on the back, where each arm turns out of the stem along a
+45° crease, with a thin shadow under each arm. Flat, in Sheaf's colours,
+because Foolscap is Sheaf on the web. One drawing, `scripts/brand-mark.ts`,
+makes all of it. In the header and the way-home button the mark has no tile
+(`siteMarkSvg`): the F stands on the page's own ground, cream on the dark
+theme and navy on the light one (components.css restyles `.mark__front`),
+so it reads as part of the page, as Layerbit's does. The browser-tab icon is
+the same F filling its square, its front following the browser's own light
+or dark; the PNG favicons and the install icons carry the site's dark ground
+with them. The tiled version, on Sheaf's navy, is for every share picture
 (`npm run brand`, `scripts/gen-brand.ts`: favicons, install icons, a
-maskable icon, the home share picture). Below about 40 pixels the ruled
-lines only blur, so small sizes drop them and draw the F bolder. The name
-sits beside it, large.
+maskable icon, the home share picture; `npm run og` for the rest). Below
+about 40 pixels the shadows are under a pixel and only blur, so small sizes
+leave them out. The name sits beside it, large.
 
 The family icons are line drawings in the family's own colour (`--icon-ink`,
 the middle of its gradient) on a faint tile of that colour with a thin rim.
@@ -717,3 +717,14 @@ costs ("a redacted page becomes a picture"). Every button is a verb.
   components.css, and its drawings (about 9 KB gzipped for all 92) are
   written into the HTML. Tool cards now carry the picture on top, and chips
   in guides and recent tools carry their own family's colours.
+- **2026-12-12** The Folded F replaces the Margin F, at the owner's word
+  ("go with folded f"), chosen from a page of four new ideas drawn beside
+  the old mark at true size in a tab, on a home screen and in the header.
+  The Margin F was paper only when it was big: in a tab it was a pink F on
+  lines. The Folded F reads the same at 16 pixels as at 160, and a page
+  being folded is what every tool does to a file. It is a letter on a dark
+  tile, which is what made the white "f" on blue read as Facebook, so the
+  fold, the two colours and the cut corner are what keep it ours; do not
+  simplify any of them away. Everything that drew the old mark now draws
+  this one: header, way home, favicons, install and maskable icons, and all
+  111 share pictures.

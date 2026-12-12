@@ -3672,10 +3672,10 @@ html:not([data-theme]) .theme-toggle {
   border-color: var(--cyan);
 }
 
-/* The mark has no tile and no edge: the page is its sheet. On a light page
-   the ruled lines take their own soft ink, behind the F. */
-:root[data-theme='light'] :is(.mark, .home-fab__mark) .mark__rule {
-  stroke: #c9d3e6;
+/* The mark has no tile: the F stands on the page. Its cream front would
+   vanish into a light page, so there the front is Sheaf's navy. */
+:root[data-theme='light'] :is(.mark, .home-fab__mark) .mark__front {
+  fill: #101a2b;
 }
 
 /* ---- Alignment on a phone or tablet ----
